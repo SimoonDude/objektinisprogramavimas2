@@ -27,7 +27,7 @@ void skaityti_is_failo (std::vector<Studentas>& studentai, const std::string &fa
 void generuoti_studentus (const int &paz_k, const int &k, const std::string &failo_pav) {
     // negenruojame i vector - tiesiai i outputa
     int kiekis;
-    std::cout << "iveskite studentu kieki: ";
+    std::cout << "iveskite studentu kieki:\n";
     while (true) if (!get_int_input(kiekis)) continue; else break;
     bool to_file = (k == 2) ? 1 : 0;
 
@@ -41,9 +41,19 @@ void generuoti_studentus (const int &paz_k, const int &k, const std::string &fai
     vv.close(); pv.close(); vm.close(); pm.close();
     
     std::ofstream f;
-    if (to_file) f.open(failo_pav);
-    else f.close();
-
+    if (to_file) {
+        f.open(failo_pav);
+        if (!f.is_open()) {
+            std::cout << "neapvyko atidaryti failo: " << failo_pav << std::endl;
+            return;
+        }
+        print_header(f);
+    }
+    else {
+        f.close();
+        print_header(std::cout);
+    }
+    
     for (int i = 0; i < kiekis; ++i) {
         Studentas s;
         s.imti_random_varda_pavarde(v_p);
@@ -92,12 +102,7 @@ void spausdinti (const std::vector<Studentas>& studentai, const std::string& fai
         return;
     }
 
-    f << std::left << std::setw(30) << "Vardas"
-         << std::setw(30) << "Pavarde"
-         << std::setw(20) << "Galutinis (vid.)"
-         << std::setw(20) << "Galutinis (med.)" << '\n';
-    f << std::string(100, '-') << '\n';
-    f << std::fixed << std::setprecision(2);
+    print_header(f);
     for (const auto &i : studentai) {
         f << i;
     }
@@ -133,12 +138,7 @@ void spausdinti (const Studentas* begin, const Studentas* end, const std::string
 }
 
 void spausdinti (const std::vector<Studentas>& studentai) {
-    std::cout << std::left << std::setw(30) << "Vardas"
-         << std::setw(30) << "Pavarde"
-         << std::setw(20) << "Galutinis (vid.)"
-         << std::setw(20) << "Galutinis (med.)" << '\n';
-    std::cout << std::string(100, '-') << '\n';
-    std::cout << std::fixed << std::setprecision(2);
+    print_header(std::cout);
     for (const auto &i : studentai) {
         std::cout << i;
     }
@@ -221,4 +221,13 @@ void debugger (std::vector<Studentas>& studentai, const int& c) {
     skaityti_is_failo(studentai, "./benchmark-data/studentai1000000.txt");
     sutvarkyti_studentus(studentai, 3, "1000000", c);
     studentai.clear();
+}
+
+void print_header (std::ostream& os) {
+    os << std::left << std::setw(30) << "Vardas"
+         << std::setw(30) << "Pavarde"
+         << std::setw(20) << "Galutinis (vid.)"
+         << std::setw(20) << "Galutinis (med.)" << '\n';
+    os << std::string(100, '-') << '\n';
+    os << std::fixed << std::setprecision(2);
 }

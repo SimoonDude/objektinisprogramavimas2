@@ -6,7 +6,7 @@ class Zmogus {
 public:
     Zmogus () = default; // strings automatiskai tusti
     Zmogus (const std::string& vardas, const std::string& pavarde) : vardas_(vardas), pavarde_(pavarde) {}
-    virtual ~Zmogus() = default; 
+    virtual ~Zmogus() = 0;
 
     virtual void spausdinti(std::ostream& os) const = 0;
 
@@ -20,3 +20,8 @@ public:
 
     friend bool get_name_input (Zmogus& s); // get input string; if `-1` break loop 
 };
+
+inline Zmogus::~Zmogus() {
+    vardas_.clear(); vardas_.shrink_to_fit();
+    pavarde_.clear(); pavarde_.shrink_to_fit();
+}

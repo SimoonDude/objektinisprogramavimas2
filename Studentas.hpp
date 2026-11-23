@@ -13,16 +13,16 @@
 
 class Studentas : public Zmogus {
 private:
-    // std::string vardas_;
-    // std::string pavarde_;
-    int egz_ = 0;
+    int egz_;
     std::vector<int> nd_;
-    double vidurkis_val_ = 0.0;
-    double mediana_val_ = 0.0;
+    double vidurkis_val_;
+    double mediana_val_;
 public:
     Studentas () {
         egz_ = 0;
         nd_ = std::vector<int>();
+        vidurkis_val_ = 0.0;
+        mediana_val_ = 0.0;
     }
     // Studentas(inputstream) => constructs and reads student data from inputstream
     explicit Studentas (std::istream& is) { readStudent(is); }; // constructor that reads student data from an input stream
@@ -33,7 +33,10 @@ public:
     3. Kopijavimo priskyrimo operatorius patikrina ar objektai vienodi, jei ne, priskiria narius is kito objekto.
     */
     // destructor
-    ~Studentas() {};
+    ~Studentas() override {
+        nd_.clear();
+        nd_.shrink_to_fit();
+    }
     // copy constructor
     Studentas (const Studentas& other) : 
         Zmogus(other), 

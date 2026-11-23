@@ -105,11 +105,11 @@ int main(int argc, char* argv[]) {
         // else if (l == 2) debugger(l_studentai, r);        
         return 0;
     }
-    if (c == 2 && r == 0) kaip_rusiuoti(r);
-    if (c == 2) {
-        sutvarkyti_studentus(studentai, k, failo_pav, r);
-        return 0;
-    }
+    // if (c == 2 && r == 0) kaip_rusiuoti(r);
+    // if (c == 2) {
+    //     sutvarkyti_studentus(studentai, k, failo_pav, r);
+    //     return 0;
+    // }
     if (c == 4) { // jeigu pasirinkta generuoti viska
         generuoti_studentus(paz_k, k, failo_pav);
         return 0;

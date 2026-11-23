@@ -47,9 +47,10 @@ void Studentas::randominiai_pazymiai (const int &k) {
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> dis(1, 10);
 
-    for (int i = 0; i < k; i++) {
+    for (int i = 0; i < k; i++) { // +1 for egzaminas
         nd_.push_back(dis(gen));
     }
+    egz_ = dis(gen);
 }
 
 void Studentas::imti_random_varda_pavarde (dict& v_p) {
@@ -59,7 +60,7 @@ void Studentas::imti_random_varda_pavarde (dict& v_p) {
     if (distrib(gen) == 0) { // vyras
         std::uniform_int_distribution<> distrib_vardas(0, v_p.vardai_vyr.size() - 1);
         std::uniform_int_distribution<> distrib_pavarde(0, v_p.pavardes_vyr.size() - 1);
-        Zmogus::setVardas(v_p.vardai_vyr[distrib_vardas(gen)]);
+        setVardas(v_p.vardai_vyr[distrib_vardas(gen)]);
         Zmogus::setPavarde(v_p.pavardes_vyr[distrib_pavarde(gen)]);
     } else { // moteris
         std::uniform_int_distribution<> distrib_vardas(0, v_p.vardai_mot.size() - 1);

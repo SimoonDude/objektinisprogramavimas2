@@ -25,3 +25,5 @@ void skaityti_is_failo (std::vector<Studentas> &studentai, const std::string &fa
 int stulpelio_plotis (const std::string& tekstas, int plotis);
 
 void sutvarkyti_studentus (std::vector<Studentas>& studenta, const int &k, std::string failo_pav = "output", int c = 0);
+
+void print_header (std::ostream& os);

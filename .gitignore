@@ -1,16 +1,21 @@
-<<<<<<< HEAD
 # nu as nenoriu
 output
 output2
 10000*
 .vscode/*
+benchmark.ps1
+
+# too big
 benchmark-data/
 
 # ignore the compiled file
-1uzd
+2uzd
+*.exe
+
+# todo
+todo
 
 =======
->>>>>>> origin/main
 # Prerequisites
 *.d
 
@@ -36,12 +41,6 @@ benchmark-data/
 *.dll
 *.so.*
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/main
-# Fortran module files
-*.mod
 *.smod
 
 # Compiled Static libraries
@@ -64,11 +63,9 @@ build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-<<<<<<< HEAD
 # Makefile
 =======
 Makefile
->>>>>>> origin/main
 install_manifest.txt
 compile_commands.json
 
