@@ -81,7 +81,9 @@ public:
     friend bool pagyrunas (const Studentas& s);
 
     // rule of three I.
-    ~Studentas() {}
+    ~Studentas() {
+        nd_.clear(), nd_.shrink_to_fit();
+    }
 };
 
 bool get_int_input (int &balas, bool minusvienas = false); // paima int inputa is userio, grazina `True` jeigu pavyko; `False` jeigu ne.
