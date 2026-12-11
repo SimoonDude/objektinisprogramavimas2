@@ -27,18 +27,61 @@ Projekto metu realizuojamas studentų duomenų įvedimas, apdorojimas, grupavima
 
 - Nauja abstraktuota bazinė klasė `Zmogus`, kuria išvedama `Studentas` klasė
 
+### `v2.0`
+
+- Pridėta `Studentas` klasės Doxygen dokumentacija, generuojama į `doxygen/`.
+- Pridėti `doctest` vienetiniai testai ir `make test` komanda.
+- Papildytos įdiegimo, naudojimo ir testų paleidimo instrukcijos.
+
+## Įdiegimas ir paleidimas (WSL / Linux)
+
+Reikia `g++`, `make` ir Doxygen. Ubuntu arba WSL aplinkoje įdiekite įrankius ir sukompiliuokite programą:
+
+```bash
+sudo apt update
+sudo apt install build-essential doxygen
+git clone https://github.com/SimoonDude/objektinisprogramavimas2.git
+cd objektinisprogramavimas2
+make
+./studentai
+```
+
+Paleiskite programą iš projekto šakninio katalogo, kad ji rastų `assets/` failus. Norėdami išvalyti sukompiliuotą programą, vykdykite `make clean`.
+
+### Vienetiniai testai
+
+Testai naudoja kartu su projektu pateiktą `doctest` 2.5.0 antraštės failą (`tests/doctest.h`). Iš projekto šakninio katalogo paleiskite:
+
+```bash
+make test
+```
+
+Komanda sukompiliuoja testus ir patikrina `Studentas` galutinio vidurkio bei medianos skaičiavimus.
+
+### Doxygen dokumentacija
+
+Sugeneruokite HTML dokumentaciją iš projekto šakninio katalogo:
+
+```bash
+make docs
+```
+
+Dokumentacijos pradinis puslapis bus `doxygen/index.html`. Nustatymus rasite [Doxyfile](Doxyfile).
+
 ## Naudojimosi instrukcija
 
-1. Paleisti programą pagal aukščiau pateiktas instrukcijas.
-2. Pasirinkti norimą operaciją programos meniu:
-    1) Įvesti studentų duomenis pačiam.
-    2) Apdoroti turimus duomenis.
-    3) Sugeneruoti pažymius turimems studentams
-    4) Sugeneruoti ne tik pažymius bet ir studentus
-4. Pasirinkti kur išvesti, ir prireikus, suvesti failo pavadinimą.
-5. Pasirinkti galutinio balo rūšiavimo būdą.
-6. Peržiūrėti apskaičiuotus rezultatus ir studentų suskirstymą į kategorijas.
-7. Jeigu norima, ištestuoti programos veikimo spartą su "Debug" pasirinkimu ir failais `benchmark-data/`.
+1. Paleiskite `./studentai` iš projekto šakninio katalogo.
+2. Pasirinkite veiksmą:
+   - `1` – įvesti studentų vardus, pavardes ir pažymius ranka. Įveskite `-1`, kai baigsite įvesti vieno studento namų darbų pažymius.
+   - `2` – nuskaityti studentų duomenis iš failo.
+   - `3` – įvesti studentų vardus ir pavardes, o pažymius sugeneruoti atsitiktinai.
+   - `4` – sugeneruoti atsitiktinius studentus ir jų pažymius.
+   - `5` – vykdyti spartumo bandymą su `benchmark-data/` duomenų failais.
+3. Pasirinkus 1–4 veiksmą, pasirinkite išvestį į terminalą arba failą. Įvesdami duomenis iš failo, pateikite jo pavadinimą.
+4. Pasirinkite rikiavimą pagal pavardę, galutinį vidurkį arba nerikiuoti.
+5. Peržiūrėkite apskaičiuotus rezultatus. Galutinis balas laikomas išlaikytu, jei jis yra ne mažesnis kaip 5.
+
+Duomenų failo antraštė praleidžiama. Kiekvienoje tolesnėje eilutėje pateikite vardą, pavardę, namų darbų pažymius, o paskutiniu skaičiumi – egzamino rezultatą, pvz. `Jonas Jonaitis 8 9 10`. Spartumo bandymui reikalingi failai `studentai10000.txt`, `studentai100000.txt` ir `studentai1000000.txt` kataloge `benchmark-data/`.
 
 ### Perkrautų (Overloadin'tų) funkcijų aprašymas
 
@@ -139,13 +182,9 @@ Kiekviena strategija testuojama su tais pačiais duomenų rinkiniais. Kiekvienas
 
 ## Išvados
 
-Pereiti prie klasių svarbu ir tinkama (?) Dedu klaustuką, nes galutinai nesupratau, koks gilus skirtumas yra. Atrodo pagrindinė motyvacija yra adaptuotis prie kitų programuotojų. Didžiausias greičio skirtumas atkeliavo nuo vėlesnių optimizacijų, kaip skaitymo ir rašymo funkcijų optimizacijos (`std::move` ir `*begin++`).
+Šiuose matavimuose studentų skirstymas su `class` realizacija buvo greitesnis nei su pradine `struct` realizacija visuose pateiktuose rinkiniuose ir optimizavimo lygiuose. Skaitymo ir rašymo laikas skyrėsi mažiau ir ne visais atvejais `class` realizacija buvo greitesnė, todėl šie rezultatai neįrodo, kad vien `class` sintaksė yra spartesnė už `struct`. Rezultatams įtakos turėjo ir kiti įgyvendinimo pakeitimai.
 
-Visvien galima išskirti pastebimą skirtumą – klasė efektyvesnė už struktūra, jeigu galima taip tiesmukiškai teigti.
-
-Dėl kompiliatoriaus flag'ų, `O2` yra geriausias pagal failo dydį, o `O1` pagal greitį.
-
-### TODO
+Pagal pateiktus `class` realizacijos matavimus, `O2` sugeneruoto failo dydis buvo mažiausias (212 KB), o `O1` failas buvo 216 KB ir kai kuriuose bandymuose veikė greičiau. Vis dėlto `O1`, `O2` ar `O3` pranašumas priklausė nuo konkrečios operacijos ir duomenų rinkinio; šių bandymų nepakanka vienam optimizavimo lygiui paskelbti visais atvejais geriausiu.
 
 ---
 

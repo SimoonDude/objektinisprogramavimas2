@@ -7,9 +7,12 @@ benchmark.ps1
 
 # too big
 benchmark-data/
+doxygen/
 
 # ignore the compiled file
 2uzd
+studentai
+studentas_tests
 *.exe
 
 # todo

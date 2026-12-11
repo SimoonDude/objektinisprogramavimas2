@@ -1,0 +1,17 @@
+PROJECT_NAME = "Studentu galutiniu balu skaiciavimas"
+PROJECT_NUMBER = 2.0
+OUTPUT_DIRECTORY = .
+INPUT = 2uzd.cpp Studentas.hpp Studentas.cpp Zmogus.hpp Papildai.hpp Papildai.cpp Dict.h
+FILE_PATTERNS = *.cpp *.hpp *.h
+RECURSIVE = NO
+EXCLUDE = tests/doctest.h
+
+GENERATE_HTML = YES
+HTML_OUTPUT = doxygen
+GENERATE_LATEX = NO
+GENERATE_TREEVIEW = YES
+
+EXTRACT_ALL = YES
+JAVADOC_AUTOBRIEF = YES
+INPUT_ENCODING = UTF-8
+QUIET = NO
